@@ -72,6 +72,11 @@ body.voll nav{top:calc(100vh - 68px - env(safe-area-inset-bottom));bottom:auto}
 
   <!-- Reiter: Heute -->
   <div id="tab-heute">
+    <section class="card" id="rbCard" hidden>
+      <h2>Dein Wochenrückblick 🌿</h2>
+      <p class="msg" id="rb"></p>
+    </section>
+
     <section class="card">
       <h2>Heute</h2>
       <p class="msg" id="today">Einen Moment, ich frage Hannes …</p>
@@ -164,6 +169,8 @@ body.voll nav{top:calc(100vh - 68px - env(safe-area-inset-bottom));bottom:auto}
       $('nav').hidden = false;
       zeigeTab(location.hash === '#check' ? 'heute' : aktuellerTab);
       if (d.studio) studioUrl = d.studio;
+      $('rbCard').hidden = !d.rueckblick;
+      $('rb').textContent = d.rueckblick || '';
       $('today').textContent = d.heute || 'Deine Nachricht für heute kommt um 6 Uhr. Bis dahin: Stretch. Then Sip.';
       if (d.check) {
         $('geschafft').value = d.check.geschafft || '';
