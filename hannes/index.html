@@ -43,10 +43,12 @@ nav button svg{width:24px;height:24px}
 nav button[aria-pressed=true]{color:var(--rose)}
 footer{text-align:center;color:var(--rose);margin-top:26px;font:600 18px "Bodoni Moda",Georgia,serif}
 [hidden]{display:none!important}
-#studio{position:fixed;left:0;right:0;top:0;width:100%;height:calc(100% - 68px - env(safe-area-inset-bottom));border:0;background:#eef2ec;z-index:5}
+#studio{position:fixed;left:0;right:0;top:0;width:100%;height:calc(100vh - 68px - env(safe-area-inset-bottom));border:0;background:#eef2ec;z-index:5}
 nav{z-index:10;height:calc(68px + env(safe-area-inset-bottom))}
 body.voll main{display:none}
 html:has(body.voll),body.voll{background:#3f0a21}
+body.voll{min-height:100vh}
+body.voll nav{top:calc(100vh - 68px - env(safe-area-inset-bottom));bottom:auto}
 .laden{position:fixed;left:0;right:0;top:40%;text-align:center;color:var(--rose);z-index:4}
 </style>
 </head>
