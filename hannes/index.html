@@ -95,6 +95,31 @@ input:disabled,textarea:disabled{opacity:1;-webkit-text-fill-color:var(--ink);ba
 button.rand{background:none;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
 button.rot{background:#b3261e}
 #meldung{position:fixed;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:520px;margin:auto;z-index:15;background:#2b0a18;color:#fff;border:1px solid #ffffff33;border-radius:16px;padding:14px 18px}
+
+/* Zahlen */
+.zGross{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.zGross b{display:block;font:600 34px/1.1 "Bodoni Moda",Georgia,serif;color:var(--wine)}
+.zGross span{display:block;font-size:15px;color:var(--mid)}
+.card h3{font:700 17px/1.3 Figtree,sans-serif;margin:20px 0 0;color:var(--wine)}
+.zPunkt{padding:12px 0;border-top:1px solid var(--line)}
+.zPunkt:first-child{border-top:0}
+.zPunkt b,.zPunkt small{display:block}
+.zPunkt small{font-size:14px;color:var(--mid)}
+.zPunkt p{margin-top:3px;font-size:16px}
+.card .zBelege{font-size:14px;color:var(--mid);margin-top:6px}
+.zBelege a{color:var(--wine);display:inline-block;padding:3px 0}
+#zSort{display:flex;gap:8px;margin-bottom:8px}
+#zSort button{flex:1;min-height:44px;border:0;border-radius:22px;background:#f8dbe1;color:var(--wine);font:600 15px Figtree,sans-serif;padding:0 4px}
+#zSort button[aria-pressed=true]{background:var(--wine);color:#fff}
+.zPost{display:block;color:var(--ink);text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}
+.zPost:first-child{border-top:0}
+.zZeile{display:flex;justify-content:space-between;gap:14px;line-height:1.35}
+.zZeile b{font-weight:600;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.zZeile .zWert{color:var(--wine);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zBahn{display:block;height:8px;border-radius:4px;background:#f6d9df;margin:8px 0 5px;overflow:hidden}
+.zBahn i{display:block;height:100%;border-radius:4px;background:var(--wine)}
+.zPost small{font-size:14px;color:var(--mid)}
+nav button{font-size:13px;min-width:0}
 </style>
 </head>
 <body>
@@ -158,6 +183,33 @@ button.rot{background:#b3261e}
     </section>
   </div>
 
+  <!-- Reiter: Zahlen -->
+  <div id="tab-zahlen" hidden>
+    <div class="hint" id="zWarten" role="status" hidden>Hannes holt deine Zahlen von Instagram. Das dauert beim ersten Mal bis zu einer Minute.</div>
+    <div id="zInhalt" hidden>
+      <section class="card">
+        <h2>Dein Instagram</h2>
+        <div class="zGross"><div><b id="zFollower"></b><span>Follower</span><span id="zWuchs"></span></div><div><b id="zUeblich"></b><span>Menschen erreicht ein Beitrag bei dir normalerweise</span></div></div>
+        <p id="zWoche"></p>
+      </section>
+      <section class="card" id="zText">
+        <h2>Das sagt Hannes</h2>
+        <p id="zFazit"></p>
+        <h3>Mehr davon</h3><div id="zMehr"></div>
+        <div id="zWenigerBlock"><h3>Weniger davon</h3><div id="zWeniger"></div></div>
+      </section>
+      <section class="card" id="zIdeenKarte"><h2>Ideen für die nächste Woche</h2><div id="zIdeen"></div></section>
+      <section class="card">
+        <h2>Deine besten Beiträge</h2>
+        <div id="zSort" role="group" aria-label="Sortieren nach"><button type="button" data-sort="reichweite">Erreicht</button><button type="button" data-sort="gespeichert">Gespeichert</button><button type="button" data-sort="geteilt">Geteilt</button></div>
+        <div id="zListe"></div>
+        <button type="button" class="main rand" id="zAlle"></button>
+      </section>
+      <section class="card" id="zFormatKarte"><h2>Was am besten läuft</h2><p class="muted">So viele Menschen erreicht jedes Format bei dir normalerweise.</p><div id="zFormate"></div></section>
+    </div>
+    <section class="card"><p class="muted" id="zStand">Hannes rechnet jeden Morgen neu. Sonntags schreibt er dir neue Empfehlungen.</p><p id="zFehler" class="err" role="alert" hidden></p><button type="button" class="main" id="zNeu">Jetzt neu auswerten</button></section>
+  </div>
+
   <!-- Reiter: Mehr -->
   <div id="tab-mehr" hidden>
     <section class="card">
@@ -207,12 +259,14 @@ button.rot{background:#b3261e}
   <button data-tab="heute" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</button>
   <button data-tab="kalender" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
   <button data-tab="studio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Studio</button>
+  <button data-tab="zahlen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Zahlen</button>
   <button data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mehr</button>
 </nav>
 
 <script>
 {
   const API = 'https://n8n.maisonseher.de/webhook/hannes-app';
+  const ZAHLEN = 'https://n8n.maisonseher.de/webhook/hannes-zahlen';
   const ANMELDEN = 'https://n8n.maisonseher.de/webhook/hannes-push-anmelden';
   const KEY = 'BAbV48HBw6I_a4efdfYFb-54-jZHST394aJHSnkIUM8AtLub_l2Tp1h74F-qwER1tKGzcB1jQcG-uUkS6K35ICA';
   const $ = id => document.getElementById(id);
@@ -237,7 +291,7 @@ button.rot{background:#b3261e}
 
   function zeigeLogin(fehler) {
     $('login').hidden = false;
-    ['tab-heute', 'tab-kalender', 'tab-mehr', 'terminBlatt', 'nav', 'studio', 'studioLaden'].forEach(id => $(id).hidden = true);
+    ['tab-heute', 'tab-kalender', 'tab-zahlen', 'tab-mehr', 'terminBlatt', 'nav', 'studio', 'studioLaden'].forEach(id => $(id).hidden = true);
     document.body.classList.remove('voll');
     $('codeState').hidden = !fehler;
     $('codeState').textContent = fehler || '';
@@ -250,7 +304,9 @@ button.rot{background:#b3261e}
       if (!d.ok && d.fehler === 'code') { setCode(''); return zeigeLogin('Der Code stimmt nicht. Versuch es nochmal.'); }
       $('login').hidden = true;
       $('nav').hidden = false;
-      zeigeTab(location.hash === '#check' ? 'heute' : aktuellerTab);
+      const wunsch = location.hash === '#check' ? 'heute' : location.hash === '#zahlen' ? 'zahlen' : aktuellerTab;
+      if (location.hash === '#zahlen') history.replaceState(null, '', location.pathname);
+      zeigeTab(wunsch);
       if (d.studio) studioUrl = d.studio;
       $('rbCard').hidden = !d.rueckblick;
       $('rb').textContent = d.rueckblick || '';
@@ -293,10 +349,11 @@ button.rot{background:#b3261e}
       $('studio').src = studioUrl + ziel;
     }
     if (!studio) $('studioLaden').hidden = true;
-    ['heute', 'kalender', 'mehr'].forEach(t => $('tab-' + t).hidden = t !== name);
+    ['heute', 'kalender', 'zahlen', 'mehr'].forEach(t => $('tab-' + t).hidden = t !== name);
     document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === name));
     window.scrollTo(0, 0);
-    $('hello').hidden = $('date').hidden = name === 'kalender';
+    $('hello').hidden = $('date').hidden = name === 'kalender' || name === 'zahlen';
+    if (name === 'zahlen') ladeZahlen();
     if (name === 'kalender') { ladeKalender(!!K.daten[K.monat]); }
   }
   $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) zeigeTab(b.dataset.tab); });
@@ -384,7 +441,7 @@ button.rot{background:#b3261e}
 
   function monatWechseln(n) {
     const d = datum(K.monat + '-01'); d.setMonth(d.getMonth() + n); K.monat = iso(d).slice(0, 7); K.fehler = '';
-    K.tag = K.monat === heuteIso().slice(0, 7) ? heuteIso() : K.monat + '-01'; ladeKalender();
+    K.tag = K.monat === heuteIso().slice(0, 7) ? heuteIso() : K.monat + '-01'; ladeKalender(!!K.daten[K.monat]);
   }
   $('kalVor').addEventListener('click', () => monatWechseln(1));
   $('kalZurueck').addEventListener('click', () => monatWechseln(-1));
@@ -462,6 +519,59 @@ button.rot{background:#b3261e}
   function melde(t) { $('meldung').textContent = t; $('meldung').hidden = false; clearTimeout(meldeZeit); meldeZeit = setTimeout(() => $('meldung').hidden = true, 4500); }
   K.tag = heuteIso(); K.monat = K.tag.slice(0, 7);
 
+  // ---- Zahlen ----
+  const Z = { d: null, geholt: 0, laeuft: false, sort: 'reichweite', alle: false };
+  const zahl = n => typeof n === 'number' ? n.toLocaleString('de-DE') : 'keine Angabe';
+  const mal = f => f >= 1.25 ? String(f).replace('.', ',') + '-mal so viel wie sonst' : f >= 0.8 ? 'so wie sonst' : 'weniger als sonst';
+  function zPost(p, mitBalken, hoch) {
+    const e = bau(p.link ? 'a' : 'div', 'zPost'); if (p.link) { e.href = p.link; e.target = '_blank'; e.rel = 'noopener'; }
+    const kopf = bau('span', 'zZeile'); kopf.append(bau('b', '', p.titel)); if (mitBalken) kopf.append(bau('b', 'zWert', zahl(p[Z.sort]))); e.append(kopf);
+    if (mitBalken) { const r = bau('span', 'zBahn'), f = bau('i'); f.style.width = Math.max(2, Math.round((p[Z.sort] || 0) / (hoch || 1) * 100)) + '%'; r.append(f); e.append(r); }
+    e.append(bau('small', '', [p.format, p.datum, p.frisch ? 'noch ganz frisch' : p.faktor !== null && Z.sort === 'reichweite' ? mal(p.faktor) : '', p.sekunden ? 'im Schnitt ' + String(p.sekunden).replace('.', ',') + ' s angeschaut' : ''].filter(Boolean).join(' · ')));
+    return e;
+  }
+  function zeigeZahlen() {
+    const d = Z.d, t = d && d.text; $('zInhalt').hidden = !d; if (!d) return;
+    $('zFollower').textContent = zahl(d.follower);
+    $('zWuchs').textContent = d.wuchs ? (d.wuchs.zahl > 0 ? '+' : d.wuchs.zahl < 0 ? '−' : '±') + Math.abs(d.wuchs.zahl).toLocaleString('de-DE') + ' seit ' + d.wuchs.seit : 'Dein Wachstum siehst du ab morgen';
+    $('zUeblich').textContent = zahl(d.ueblich);
+    const w = d.woche, v = d.vorwoche; $('zWoche').textContent = w.anzahl ? (w.anzahl === 1 ? 'Dein Beitrag' : 'Deine ' + w.anzahl + ' Beiträge') + ' der letzten 7 Tage: ' + zahl(w.aufrufe) + ' Aufrufe.' + (v.anzahl ? ' In der Woche davor: ' + zahl(v.aufrufe) + ' mit ' + v.anzahl + (v.anzahl === 1 ? ' Beitrag.' : ' Beiträgen.') : '') : 'In den letzten 7 Tagen ging noch nichts online.';
+    $('zText').hidden = !t; $('zIdeenKarte').hidden = !t || !t.ideen.length;
+    if (t) {
+      $('zFazit').textContent = t.fazit;
+      const punkte = (ziel, l) => $(ziel).replaceChildren(...l.map(p => {
+        const e = bau('div', 'zPunkt'); e.append(bau('b', '', p.was), bau('p', '', p.warum)); const q = p.beitraege.map(id => d.posts.find(x => x.id === id)).filter(Boolean);
+        if (q.length) { const s = bau('p', 'zBelege', 'Zu sehen bei: '); q.forEach((x, i) => { if (i) s.append(' · '); if (x.link) { const a = bau('a', '', x.titel); a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } else s.append(x.titel); }); e.append(s); } return e;
+      }));
+      punkte('zMehr', t.mehr); punkte('zWeniger', t.weniger); $('zWenigerBlock').hidden = !t.weniger.length;
+      $('zIdeen').replaceChildren(...t.ideen.map(i => { const e = bau('div', 'zPunkt'); e.append(bau('small', '', i.format), bau('b', '', i.hook), bau('p', '', i.idee)); return e; }));
+    }
+    const l = d.posts.filter(p => typeof p[Z.sort] === 'number').sort((a, b) => b[Z.sort] - a[Z.sort]), hoch = l.length ? l[0][Z.sort] : 1;
+    $('zListe').replaceChildren(...(Z.alle ? l : l.slice(0, 5)).map(p => zPost(p, true, hoch))); $('zAlle').hidden = l.length <= 5; $('zAlle').textContent = Z.alle ? 'Nur die besten 5' : 'Alle ' + l.length + ' ansehen';
+    document.querySelectorAll('#zSort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === Z.sort));
+    const fh = Math.max(1, ...d.formate.map(f => f.reichweite || 0));
+    $('zFormate').replaceChildren(...d.formate.map(f => { const e = bau('div', 'zPost'), k = bau('span', 'zZeile'), r = bau('span', 'zBahn'), i = bau('i'); k.append(bau('b', '', f.name), bau('b', 'zWert', zahl(f.reichweite))); i.style.width = Math.max(2, Math.round((f.reichweite || 0) / fh * 100)) + '%'; r.append(i); e.append(k, r, bau('small', '', f.anzahl === 1 ? 'erst 1 Beitrag, noch kein Muster' : f.anzahl < 4 ? 'erst ' + f.anzahl + ' Beiträge, ein erster Eindruck' : f.anzahl + ' Beiträge')); return e; }));
+    $('zFormatKarte').hidden = !d.formate.length;
+    $('zStand').textContent = 'Stand: ' + d.stand + ' Uhr' + (t && t.tag !== d.stand ? ' · Empfehlungen vom ' + t.tag + ' Uhr' : '') + (d.textFehlt ? ' · Die Empfehlungen konnte Hannes gerade nicht neu schreiben.' : '') + (d.ohneZahlen ? ' · Zu ' + d.ohneZahlen + (d.ohneZahlen === 1 ? ' Beitrag' : ' Beiträgen') + ' liefert Instagram keine Zahlen.' : '');
+  }
+  async function ladeZahlen(neu) {
+    if (Z.laeuft || (!neu && Z.d && Date.now() - Z.geholt < 600000)) return;
+    Z.laeuft = true; $('zNeu').disabled = true; $('zNeu').textContent = 'Hannes rechnet …'; $('zFehler').hidden = true; $('zWarten').hidden = !!Z.d;
+    try {
+      const r = await fetch(ZAHLEN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: getCode(), aktion: neu ? 'neu' : 'lesen' }) });
+      if (r.status === 404) throw new Error('Der Workflow „Hannes 17 – Zahlen“ ist in n8n noch nicht aktiv.');
+      if (!r.ok) throw new Error('Hannes ist gerade nicht erreichbar (Fehler ' + r.status + ').');
+      const d = await r.json();
+      if (!d.ok) { if (d.fehler === 'code') { setCode(''); return zeigeLogin('Der Code stimmt nicht. Versuch es nochmal.'); } throw new Error(d.fehler === 'instagram' ? 'Instagram gibt gerade keine Zahlen heraus: ' + d.text : 'Hannes ist gerade nicht erreichbar. Versuch es gleich noch einmal.'); }
+      if (neu && Z.d && d.zeit === Z.d.zeit) melde('Deine Zahlen sind gerade erst berechnet worden.');
+      Z.d = d; Z.geholt = Date.now(); zeigeZahlen();
+    } catch (e) { $('zFehler').textContent = netz(e); $('zFehler').hidden = false; }
+    finally { Z.laeuft = false; $('zNeu').disabled = false; $('zNeu').textContent = 'Jetzt neu auswerten'; $('zWarten').hidden = true; }
+  }
+  $('zNeu').addEventListener('click', () => ladeZahlen(true));
+  $('zAlle').addEventListener('click', () => { Z.alle = !Z.alle; zeigeZahlen(); });
+  $('zSort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Z.sort = b.dataset.sort; zeigeZahlen(); } });
+
   // ---- Tages-Check ----
   $('energie').addEventListener('input', () => $('energieWert').textContent = $('energie').value);
   $('checkBtn').addEventListener('click', async () => {
@@ -504,6 +614,7 @@ button.rot{background:#b3261e}
     });
   }
 
+  window.addEventListener('hashchange', () => { if (location.hash === '#zahlen' && getCode()) { history.replaceState(null, '', location.pathname); zeigeTab('zahlen'); } });
   // Beim Zurückkehren in die App neu laden
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && getCode() && aktuellerTab === 'heute') laden(); if (document.visibilityState === 'visible' && getCode() && aktuellerTab === 'kalender' && !K.termin) ladeKalender(true); });
   laden();
